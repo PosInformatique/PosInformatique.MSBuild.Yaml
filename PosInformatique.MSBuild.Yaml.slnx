@@ -1,11 +1,11 @@
 <Solution>
   <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
     <File Path=".gitignore" />
     <File Path="Directory.Build.props" />
     <File Path="Directory.Packages.props" />
     <File Path="LICENSE" />
     <File Path="README.md" />
-    <File Path="stylecop.json" />
   </Folder>
   <Folder Name="/Solution Items/Build/">
     <File Path="Build/azure-pipelines-ci.yaml" />

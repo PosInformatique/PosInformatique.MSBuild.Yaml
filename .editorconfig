@@ -1,0 +1,5 @@
+root = true
+
+[*.cs]
+stylecop.documentation.companyName = P.O.S Informatique
+stylecop.documentation.copyrightText = Copyright (c) {companyName}. All rights reserved.

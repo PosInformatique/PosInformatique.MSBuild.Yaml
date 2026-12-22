@@ -1,13 +1,8 @@
 <Project>
   
-  <!-- Common files added in all the projects -->
-  <ItemGroup>
-    <Content Include="$(MSBuildThisFileDirectory)stylecop.json" Link="stylecop.json" />
-  </ItemGroup>
-  
   <!-- Common NuGet packages in all the projects -->
   <ItemGroup>
-    <PackageReference Update="StyleCop.Analyzers">
+    <PackageReference Include="StyleCop.Analyzers">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
