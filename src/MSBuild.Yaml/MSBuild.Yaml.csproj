@@ -7,14 +7,9 @@
     <RootNamespace>PosInformatique.MSBuild.Yaml</RootNamespace>
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
 
-    <Authors>Gilles TOURREAU</Authors>
-    <Company>P.O.S Informatique</Company>
     <Description>PosInformatique.MSBuild.Yaml is a MSBuild extension that converts YAML files into a JSON before the compilation of a Visual Studio project (C#, VB. NET, ...).</Description>
-    <Copyright>Copyright © 1999-2020 P.O.S Informatique - All rights reserved.</Copyright>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <PackageProjectUrl>https://github.com/PosInformatique/PosInformatique.MSBuild.Yaml</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/PosInformatique/PosInformatique.MSBuild.Yaml.git</RepositoryUrl>
-    <RepositoryType>git</RepositoryType>
     <PackageTags>msbuild yaml json converter</PackageTags>
     <PackageReleaseNotes>1.0.1 - Fix bugs with scalar values as boolean, integer, decimal and null.
 1.0.0 - Initial version</PackageReleaseNotes>
