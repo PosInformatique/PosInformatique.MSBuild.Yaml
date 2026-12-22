@@ -12,7 +12,7 @@
     <File Path="Build/azure-pipelines-ci.yaml" />
     <File Path="Build/azure-pipelines-release.yaml" />
   </Folder>
-  <Folder Name="/Solution Items/Documentation/">
+  <Folder Name="/Solution Items/docs/">
     <File Path="docs/designer-files-example.png" />
     <File Path="docs/YamlToJsonTaskDocumentation.md" />
   </Folder>
