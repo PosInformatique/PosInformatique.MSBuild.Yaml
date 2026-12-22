@@ -6,7 +6,7 @@
     <RootNamespace>PosInformatique.MSBuild.Yaml.IntegrationTests</RootNamespace>
   </PropertyGroup>
 
-  <!-- To test the nuget package in the ..\MSBuild.Yaml\bin\Debug\ folder -->
+  <!-- To test the nuget package in the ..\..\src\MSBuild.Yaml\bin\Debug\ folder -->
   <ItemGroup>
     <PackageReference Include="PosInformatique.MSBuild.Yaml" Version="1.0.5" />
   </ItemGroup>
@@ -30,7 +30,7 @@
 
   <!-- For test the .targets file (just copy/paste). COMMENT IT TO TEST WITH NUGET PACKAGE -->
   <!--<PropertyGroup>
-    <_YamlToJsonTaskAssembly>$(MSBuildThisFileDirectory)..\MSBuild.Yaml\bin\Debug\netstandard2.0\PosInformatique.MSBuild.Yaml.dll</_YamlToJsonTaskAssembly>
+    <_YamlToJsonTaskAssembly>$(MSBuildThisFileDirectory)..\..\src\MSBuild.Yaml\bin\Debug\netstandard2.0\PosInformatique.MSBuild.Yaml.dll</_YamlToJsonTaskAssembly>
   </PropertyGroup>
 
   <UsingTask TaskName="PosInformatique.MSBuild.Yaml.YamlToJson" AssemblyFile="$(_YamlToJsonTaskAssembly)" />

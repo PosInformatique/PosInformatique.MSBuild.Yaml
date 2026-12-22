@@ -25,7 +25,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\MSBuild.Yaml\MSBuild.Yaml.csproj" />
+    <ProjectReference Include="..\..\src\MSBuild.Yaml\MSBuild.Yaml.csproj" />
   </ItemGroup>
 
 </Project>

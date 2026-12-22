@@ -47,7 +47,7 @@ This method allow to generate automatically YAML files before compilation
 of a `.xxproj` file. The input YAML files declared are automatically generated
 into a `.Designer.json` file.
 
-![Designer Files Example](Documentation/designer-files-example.png)
+![Designer Files Example](docs/designer-files-example.png)
 
 To declare YAML files to generate automatically before compilation:
 
@@ -91,7 +91,7 @@ compiled, use the following code:
 ## YamlToJson MSBuild task documentation
 
 The full documentation of the MSBuild task documentation is specified
-in the [YamlToJson task](./Documentation/YamlToJsonTaskDocumentation.md) page.
+in the [YamlToJson task](./docs/YamlToJsonTaskDocumentation.md) page.
 
 ## Contributions
 Do not hesitate to clone my code and submit some changes...

@@ -39,7 +39,7 @@ steps:
   displayName: 'Build the MSBuild.Yaml project'
   inputs:
     command: 'build'
-    projects: 'MSBuild.Yaml/MSBuild.Yaml.csproj'
+    projects: 'src/MSBuild.Yaml/MSBuild.Yaml.csproj'
     arguments: '--no-restore --configuration $(Configuration) -p:Version=$(Version) -p:AssemblyVersion=$(AssemblyVersion)'
 
 # Copy files to artifacts staging directory

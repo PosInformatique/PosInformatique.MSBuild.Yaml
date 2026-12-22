@@ -11,9 +11,9 @@
     <File Path="Build/azure-pipelines-release.yaml" />
   </Folder>
   <Folder Name="/Solution Items/Documentation/">
-    <File Path="Documentation/designer-files-example.png" />
-    <File Path="Documentation/YamlToJsonTaskDocumentation.md" />
+    <File Path="docs/designer-files-example.png" />
+    <File Path="docs/YamlToJsonTaskDocumentation.md" />
   </Folder>
-  <Project Path="MSBuild.Yaml.Tests/MSBuild.Yaml.Tests.csproj" />
-  <Project Path="MSBuild.Yaml/MSBuild.Yaml.csproj" />
+  <Project Path="tests/MSBuild.Yaml.Tests/MSBuild.Yaml.Tests.csproj" />
+  <Project Path="src/MSBuild.Yaml/MSBuild.Yaml.csproj" />
 </Solution>
