@@ -1,0 +1,80 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      VersionPrefix:
+        type: string
+        description: The version of the library
+        required: true
+        default: 2.0.0
+      VersionSuffix:
+        type: string
+        description: The version suffix of the library (for example rc.1)
+
+run-name: ${{ inputs.VersionSuffix && format('{0}-{1}', inputs.VersionPrefix, inputs.VersionSuffix) || inputs.VersionPrefix }}
+
+jobs:
+  build:
+    runs-on: windows-latest
+    permissions:
+      id-token: write
+      contents: read
+    env:
+      VERSION_PREFIX: ${{ inputs.VersionPrefix }}
+      VERSION_SUFFIX: ${{ inputs.VersionSuffix }}
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore dependencies
+        run: dotnet restore PosInformatique.MSBuild.Yaml.slnx
+
+      - name: Build solution
+        run: dotnet build PosInformatique.MSBuild.Yaml.slnx --configuration Release --no-restore
+
+      - name: Run tests
+        run: dotnet test --solution PosInformatique.MSBuild.Yaml.slnx --configuration Release --no-build
+
+      - name: Test NuGet package
+        run: .\tests\MSBuild.Yaml.IntegrationTests\Test-Package.ps1 -Configuration Release
+
+      - name: Build versioned task
+        run: >
+          dotnet build src\MSBuild.Yaml\MSBuild.Yaml.csproj
+          --configuration Release
+          --no-restore
+          "-p:GeneratePackageOnBuild=false"
+          "-p:VersionPrefix=$env:VERSION_PREFIX"
+          "-p:VersionSuffix=$env:VERSION_SUFFIX"
+
+      - name: Build NuGet package
+        run: >
+          dotnet pack src\MSBuild.Yaml\MSBuild.Yaml.csproj
+          --configuration Release
+          --no-build
+          --no-restore
+          --output .\artifacts
+          "-p:VersionPrefix=$env:VERSION_PREFIX"
+          "-p:VersionSuffix=$env:VERSION_SUFFIX"
+
+      - name: NuGet login
+        uses: NuGet/login@v1
+        id: nuget_login
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
+      - name: Publish package to nuget.org
+        env:
+          NUGET_API_KEY: ${{ steps.nuget_login.outputs.NUGET_API_KEY }}
+        run: >
+          dotnet nuget push ".\artifacts\*.nupkg"
+          --api-key "$env:NUGET_API_KEY"
+          --source https://api.nuget.org/v3/index.json
+          --skip-duplicate
+

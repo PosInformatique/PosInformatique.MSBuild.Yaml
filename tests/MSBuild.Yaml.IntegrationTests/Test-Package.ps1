@@ -12,7 +12,7 @@ $directory = Join-Path ([System.IO.Path]::GetTempPath()) "MSBuild.Yaml.PackageTe
 $output = Join-Path $directory 'output'
 $feed = Join-Path $directory 'feed'
 $consumer = Join-Path $directory 'consumer'
-$version = "1.0.1-test.$([guid]::NewGuid().ToString('N'))"
+$version = "2.0.0-test.$([guid]::NewGuid().ToString('N'))"
 
 function Invoke-DotNet {
     if ($DotNetSdk) {

@@ -21,7 +21,7 @@
     <!-- Task assemblies are deliberately not exposed as library references. -->
     <NoWarn>$(NoWarn);NU5100;NU5128</NoWarn>
     <TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);PackTaskDependencies</TargetsForTfmSpecificBuildOutput>
-    <Version>1.0.1</Version>
+    <VersionPrefix>2.0.0</VersionPrefix>
     
   </PropertyGroup>
 

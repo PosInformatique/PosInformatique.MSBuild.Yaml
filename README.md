@@ -104,6 +104,13 @@ dotnet test --solution PosInformatique.MSBuild.Yaml.slnx --report-trx --coverage
 To verify the generated NuGet package in an isolated consumer project, first restore
 the solution, then run `.\tests\MSBuild.Yaml.IntegrationTests\Test-Package.ps1`.
 
+## Publishing
+
+Run the GitHub Actions **Release** workflow with a version prefix and optional
+suffix. It tests and publishes the package to nuget.org using trusted publishing.
+Configure a nuget.org trusted publisher for the release workflow and set the
+repository secret `NUGET_USER` to the NuGet account name.
+
 ## Contributions
 Do not hesitate to clone my code and submit some changes...
 It is a open source project, so everyone is welcome to improve this library...
