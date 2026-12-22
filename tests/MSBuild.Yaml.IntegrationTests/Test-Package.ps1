@@ -14,12 +14,13 @@ $feed = Join-Path $directory 'feed'
 $consumer = Join-Path $directory 'consumer'
 $version = "2.0.0-test.$([guid]::NewGuid().ToString('N'))"
 
+# Build nodes must not keep the temporary package assemblies locked.
 function Invoke-DotNet {
     if ($DotNetSdk) {
-        & dotnet $DotNetSdk @args
+        & dotnet $DotNetSdk @args '-nodeReuse:false'
     }
     else {
-        & dotnet @args
+        & dotnet @args '-nodeReuse:false'
     }
     if ($LASTEXITCODE -ne 0) {
         throw "dotnet $($args -join ' ') failed with exit code $LASTEXITCODE."
@@ -32,6 +33,7 @@ function Assert-Equal($actual, $expected, $description) {
     }
 }
 
+$testError = $null
 try {
     New-Item -ItemType Directory -Path $feed, $consumer, (Join-Path $consumer 'nested') -Force | Out-Null
 
@@ -137,7 +139,7 @@ try {
 
     if ($FrameworkMSBuild) {
         Remove-Item -LiteralPath $compactOutput, $defaultOutput
-        & $FrameworkMSBuild $projectFile '-target:Rebuild' "-property:Configuration=$Configuration" '-verbosity:minimal'
+        & $FrameworkMSBuild $projectFile '-target:Rebuild' "-property:Configuration=$Configuration" '-verbosity:minimal' '-nodeReuse:false'
         if ($LASTEXITCODE -ne 0) {
             throw "MSBuild .NET Framework failed with exit code $LASTEXITCODE."
         }
@@ -147,8 +149,22 @@ try {
         }
     }
 }
+catch {
+    $testError = $_
+    throw
+}
 finally {
-    if (Test-Path -LiteralPath $directory) {
-        Remove-Item -LiteralPath $directory -Recurse -Force
+    try {
+        if (Test-Path -LiteralPath $directory) {
+            Remove-Item -LiteralPath $directory -Recurse -Force
+        }
+    }
+    catch {
+        if ($testError) {
+            Write-Warning "Could not remove temporary test files: $_"
+        }
+        else {
+            throw
+        }
     }
 }
