@@ -102,8 +102,15 @@ or later installed on Windows, run the tests using Microsoft Testing Platform:
 dotnet test --solution PosInformatique.MSBuild.Yaml.slnx --report-trx --coverage --coverage-output-format cobertura
 ```
 
-To verify the generated NuGet package in an isolated consumer project, first restore
-the solution, then run `.\tests\MSBuild.Yaml.IntegrationTests\Test-Package.ps1`.
+To verify the generated NuGet package in isolated consumer projects, first restore
+the solution, then run the following commands. These require the .NET 8 and .NET 10
+SDKs and MSBuild for .NET Framework.
+
+```powershell
+.\tests\MSBuild.Yaml.IntegrationTests\Test-Package.ps1 -DotNetSdkVersion '8.0' -ConsumerTargetFramework net8.0
+.\tests\MSBuild.Yaml.IntegrationTests\Test-Package.ps1 -DotNetSdkVersion '10.0' -ConsumerTargetFramework net10.0
+.\tests\MSBuild.Yaml.IntegrationTests\Test-Package.ps1 -DotNetSdkVersion '10.0' -ConsumerTargetFramework net472 -UseFrameworkMSBuild
+```
 
 ## Publishing
 

@@ -1,11 +1,47 @@
 param(
     [string] $Configuration = 'Release',
     [string] $DotNetSdk,
+    [ValidatePattern('^\d+\.\d+$')]
+    [string] $DotNetSdkVersion,
     [string] $ConsumerTargetFramework = 'net10.0',
-    [string] $FrameworkMSBuild
+    [string] $FrameworkMSBuild,
+    [switch] $UseFrameworkMSBuild
 )
 
 $ErrorActionPreference = 'Stop'
+if ($DotNetSdkVersion) {
+    if ($DotNetSdk) {
+        throw 'Specify either DotNetSdk or DotNetSdkVersion, not both.'
+    }
+
+    $dotnetRoot = Split-Path (Get-Command dotnet -CommandType Application).Source
+    $sdkDirectory = Join-Path $dotnetRoot 'sdk'
+    $sdk = Get-ChildItem -LiteralPath $sdkDirectory -Directory |
+        Where-Object { $_.Name -match "^$([regex]::Escape($DotNetSdkVersion))\.\d+$" } |
+        Sort-Object { [version] $_.Name } -Descending |
+        Select-Object -First 1
+    if (-not $sdk) {
+        throw ".NET SDK $DotNetSdkVersion was not found in $sdkDirectory."
+    }
+    $DotNetSdk = Join-Path $sdk.FullName 'dotnet.dll'
+}
+
+if ($UseFrameworkMSBuild) {
+    if ($FrameworkMSBuild) {
+        throw 'Specify either FrameworkMSBuild or UseFrameworkMSBuild, not both.'
+    }
+
+    $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+    if (-not (Test-Path -LiteralPath $vswhere)) {
+        throw "Visual Studio locator was not found at $vswhere."
+    }
+    $msbuildPaths = @(& $vswhere -latest -products '*' -requires Microsoft.Component.MSBuild -find 'MSBuild\Current\Bin\MSBuild.exe')
+    if ($LASTEXITCODE -ne 0 -or $msbuildPaths.Count -ne 1) {
+        throw 'MSBuild for .NET Framework was not found.'
+    }
+    $FrameworkMSBuild = $msbuildPaths[0]
+}
+
 $repository = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $project = Join-Path $repository 'src\MSBuild.Yaml\MSBuild.Yaml.csproj'
 $directory = Join-Path ([System.IO.Path]::GetTempPath()) "MSBuild.Yaml.PackageTest.$([guid]::NewGuid().ToString('N'))"
@@ -24,6 +60,18 @@ function Invoke-DotNet {
     }
     if ($LASTEXITCODE -ne 0) {
         throw "dotnet $($args -join ' ') failed with exit code $LASTEXITCODE."
+    }
+}
+
+function Invoke-ConsumerMSBuild([string] $projectFile) {
+    if ($FrameworkMSBuild) {
+        & $FrameworkMSBuild $projectFile @args '-nodeReuse:false'
+        if ($LASTEXITCODE -ne 0) {
+            throw "MSBuild .NET Framework $($args -join ' ') failed with exit code $LASTEXITCODE."
+        }
+    }
+    else {
+        Invoke-DotNet msbuild $projectFile @args
     }
 }
 
@@ -98,7 +146,7 @@ try {
     Set-Content -Path (Join-Path $consumer 'default.yaml') -Value 'name: test'
 
     Invoke-DotNet restore $projectFile --source $feed --packages (Join-Path $directory 'packages') '-p:NuGetAudit=false'
-    Invoke-DotNet build $projectFile --no-restore --configuration $Configuration
+    Invoke-ConsumerMSBuild $projectFile '-target:Build' "-property:Configuration=$Configuration" '-verbosity:minimal'
     $compactOutput = Join-Path $consumer 'nested\compact.Designer.json'
     $defaultOutput = Join-Path $consumer 'default.Designer.json'
     if (Test-Path -LiteralPath (Join-Path $consumer "bin\$Configuration\$ConsumerTargetFramework\YamlDotNet.dll")) {
@@ -109,19 +157,19 @@ try {
 
     $compactTime = (Get-Item $compactOutput).LastWriteTimeUtc
     $defaultTime = (Get-Item $defaultOutput).LastWriteTimeUtc
-    Invoke-DotNet build $projectFile --no-restore --configuration $Configuration
+    Invoke-ConsumerMSBuild $projectFile '-target:Build' "-property:Configuration=$Configuration" '-verbosity:minimal'
     Assert-Equal (Get-Item $compactOutput).LastWriteTimeUtc $compactTime 'Unchanged unindented output was regenerated'
     Assert-Equal (Get-Item $defaultOutput).LastWriteTimeUtc $defaultTime 'Unchanged default output was regenerated'
 
     Start-Sleep -Seconds 1
     Set-Content -Path (Join-Path $consumer 'nested\compact.yaml') -Value 'value: 43'
-    Invoke-DotNet build $projectFile --no-restore --configuration $Configuration
+    Invoke-ConsumerMSBuild $projectFile '-target:Build' "-property:Configuration=$Configuration" '-verbosity:minimal'
     Assert-Equal (Get-Content $compactOutput -Raw) '{"value":43}' 'Changed YAML conversion'
     Assert-Equal (Get-Item $defaultOutput).LastWriteTimeUtc $defaultTime 'Unchanged default output was regenerated after another input changed'
 
     Push-Location $consumer
     try {
-        Invoke-DotNet msbuild $projectFile '-target:ConvertExplicit' '-verbosity:minimal'
+        Invoke-ConsumerMSBuild $projectFile '-target:ConvertExplicit' '-verbosity:minimal'
     }
     finally {
         Pop-Location
@@ -145,18 +193,6 @@ try {
     }
     finally {
         $resource.Dispose()
-    }
-
-    if ($FrameworkMSBuild) {
-        Remove-Item -LiteralPath $compactOutput, $defaultOutput
-        & $FrameworkMSBuild $projectFile '-target:Rebuild' "-property:Configuration=$Configuration" '-verbosity:minimal' '-nodeReuse:false'
-        if ($LASTEXITCODE -ne 0) {
-            throw "MSBuild .NET Framework failed with exit code $LASTEXITCODE."
-        }
-        Assert-Equal (Get-Content $compactOutput -Raw) '{"value":43}' 'MSBuild .NET Framework conversion'
-        if (-not (Test-Path -LiteralPath $defaultOutput)) {
-            throw 'MSBuild .NET Framework did not convert the default item.'
-        }
     }
 }
 catch {

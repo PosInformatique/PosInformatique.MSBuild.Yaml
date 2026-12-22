@@ -46,8 +46,14 @@ jobs:
           --results-directory TestResults
           --results-directory-layout per-module
 
-      - name: Test NuGet package
-        run: .\tests\MSBuild.Yaml.IntegrationTests\Test-Package.ps1 -Configuration Release
+      - name: Test NuGet package with .NET 8
+        run: .\tests\MSBuild.Yaml.IntegrationTests\Test-Package.ps1 -Configuration Release -DotNetSdkVersion '8.0' -ConsumerTargetFramework net8.0
+
+      - name: Test NuGet package with .NET 10
+        run: .\tests\MSBuild.Yaml.IntegrationTests\Test-Package.ps1 -Configuration Release -DotNetSdkVersion '10.0' -ConsumerTargetFramework net10.0
+
+      - name: Test NuGet package with .NET Framework
+        run: .\tests\MSBuild.Yaml.IntegrationTests\Test-Package.ps1 -Configuration Release -DotNetSdkVersion '10.0' -ConsumerTargetFramework net472 -UseFrameworkMSBuild
 
       - name: Publish test results
         if: ${{ !cancelled() && steps.tests.outcome != 'skipped' && github.actor != 'dependabot[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
