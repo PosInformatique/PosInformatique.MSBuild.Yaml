@@ -17,7 +17,10 @@
     <!-- NuGet packaging options -->
     <BuildOutputTargetFolder>tasks</BuildOutputTargetFolder>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-    <NoPackageAnalysis>true</NoPackageAnalysis>
+    
+    <!-- Task assemblies are deliberately not exposed as library references. -->
+    <NoWarn>$(NoWarn);NU5100;NU5128</NoWarn>
+    <TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);PackTaskDependencies</TargetsForTfmSpecificBuildOutput>
     <Version>1.0.1</Version>
     
   </PropertyGroup>
@@ -35,17 +38,9 @@
     <PackageReference Update="@(PackageReference)" PrivateAssets="All" />
   </ItemGroup>
 
-  <Target Name="PackTaskDependencies" BeforeTargets="GenerateNuspec">
-    <!--
-    The include needs to happen after output has been copied to build output folder
-    but before NuGet generates a nuspec. See https://github.com/NuGet/Home/issues/4704.
-    -->
+  <Target Name="PackTaskDependencies" DependsOnTargets="ResolveReferences">
     <ItemGroup>
-      <_PackageFiles Include="bin\$(Configuration)\**\*.*" Exclude="bin\$(Configuration)\**\$(AssemblyName).*;bin\$(Configuration)\**\Newtonsoft.Json.*">
-        <PackagePath>tasks\%(RecursiveDir)</PackagePath>
-        <Visible>false</Visible>
-        <BuildAction>Content</BuildAction>
-      </_PackageFiles>
+      <BuildOutputInPackage Include="@(ReferenceCopyLocalPaths)" />
     </ItemGroup>
   </Target>
 

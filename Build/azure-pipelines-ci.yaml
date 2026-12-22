@@ -48,6 +48,10 @@ steps:
     --results-directory "$(Agent.TempDirectory)\UnitTestResults" --results-directory-layout per-module
   displayName: 'Run unit tests'
 
+# Test the NuGet package in a consumer project
+- pwsh: .\tests\MSBuild.Yaml.IntegrationTests\Test-Package.ps1 -Configuration $(Configuration)
+  displayName: 'Test NuGet package'
+
 # Publish test results
 - task: PublishTestResults@2
   displayName: 'Publish test results'
