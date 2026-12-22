@@ -95,7 +95,8 @@ in the [YamlToJson task](https://github.com/PosInformatique/PosInformatique.MSBu
 
 ## Running tests
 
-With the .NET 10 SDK or later, run the tests using Microsoft Testing Platform:
+With the .NET 10 SDK or later, the .NET 8 runtime and .NET Framework 4.7.2
+or later installed on Windows, run the tests using Microsoft Testing Platform:
 
 ```powershell
 dotnet test --solution PosInformatique.MSBuild.Yaml.slnx --report-trx --coverage --coverage-output-format cobertura

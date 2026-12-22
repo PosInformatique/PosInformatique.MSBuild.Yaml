@@ -1,5 +1,10 @@
 <Project>
-  
+
+  <PropertyGroup>
+    <!-- Enable the latest version of C# -->
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
   <!-- Common NuGet packages in all the projects -->
   <ItemGroup>
     <PackageReference Include="StyleCop.Analyzers">
