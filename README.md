@@ -27,7 +27,7 @@ To use the `YamlToJson` MSBuild task:
 - Install the [PosInformatique.MSBuild.Yaml](https://www.nuget.org/packages/PosInformatique.MSBuild.Yaml/)
 package using the following command line in the Visual Studio Package Manager console:
 ```powershell
-Install-Package PosInformatique.AspNetCore.Server.AspNet
+Install-Package PosInformatique.MSBuild.Yaml
 ```
 
 - Calls the `YamlToJson` tasks in your `.xxproj` file using MSBuild syntax:
@@ -43,9 +43,8 @@ JSON format to the `Api.json` file.
 
 ### Declare YAML file to convert automatically before each compilation.
 
-This method allow to generate automatically YAML files before compilation
-of a `.xxproj` file. The input YAML files declared are automatically generated
-into a `.Designer.json` file.
+This method automatically converts declared YAML files before compilation
+of a `.xxproj` file. Each input generates a `.Designer.json` file.
 
 ![Designer Files Example](docs/designer-files-example.png)
 
@@ -70,6 +69,7 @@ inside an `<ItemGroup>` element.
 
 In the previous example, the `API.yaml` file will be convert into
 `API.Designer.json` JSON file with indentation disabled.
+The generated file is updated when its YAML input changes or when it is missing.
 
 The `WithIndentation` attribute allow to indent or not the output JSON file. If
 this option is not specified, the indentation is enabled (it is mean by default
@@ -100,6 +100,9 @@ With the .NET 10 SDK or later, run the tests using Microsoft Testing Platform:
 ```powershell
 dotnet test --solution PosInformatique.MSBuild.Yaml.slnx --report-trx --coverage --coverage-output-format cobertura
 ```
+
+To verify the generated NuGet package in an isolated consumer project, first restore
+the solution, then run `.\tests\MSBuild.Yaml.IntegrationTests\Test-Package.ps1`.
 
 ## Contributions
 Do not hesitate to clone my code and submit some changes...

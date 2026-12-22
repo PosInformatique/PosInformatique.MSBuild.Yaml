@@ -21,7 +21,7 @@ to `Api.json` JSON file with no indentation.
 ```xml
 <Project>
   <Target Name="ConvertToJson">
-    <YamlToJson YamlInputFile="Api.yaml" JsonOutputFile="Api.json" />
+    <YamlToJson YamlInputFile="Api.yaml" JsonOutputFile="Api.json" WithIndentation="false" />
   </Target>
 </Project>
 ```
