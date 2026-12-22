@@ -13,6 +13,13 @@ pool:
 
 steps:
 
+# Install .NET SDK with .slnx support
+- task: UseDotNet@2
+  displayName: 'Install .NET SDK'
+  inputs:
+    packageType: 'sdk'
+    version: '10.0.x'
+
 # Install NuGet 5.5.1
 - task: NuGetToolInstaller@1
   displayName: 'Install NuGet 5.5.1'
@@ -20,21 +27,20 @@ steps:
     versionSpec: '5.5.1'
 
 # Restore NuGet packages
-- task: NuGetCommand@2
+- task: DotNetCoreCLI@2
   displayName: 'Restore NuGet packages'
   inputs:
     command: 'restore'
-    restoreSolution: 'PosInformatique.MSBuild.Yaml.sln'
+    projects: 'PosInformatique.MSBuild.Yaml.slnx'
     feedsToUse: 'select'
 
 # Build the MSBuild.Yaml project
-- task: VSBuild@1
+- task: DotNetCoreCLI@2
   displayName: 'Build the MSBuild.Yaml project'
   inputs:
-    solution: 'MSBuild.Yaml/MSBuild.Yaml.csproj'
-    msbuildArgs: '/p:Version=$(Version) /p:AssemblyVersion=$(AssemblyVersion)'
-    configuration: '$(Configuration)'
-    msbuildArchitecture: 'x64'
+    command: 'build'
+    projects: 'MSBuild.Yaml/MSBuild.Yaml.csproj'
+    arguments: '--no-restore --configuration $(Configuration) -p:Version=$(Version) -p:AssemblyVersion=$(AssemblyVersion)'
 
 # Copy files to artifacts staging directory
 - task: CopyFiles@2

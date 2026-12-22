@@ -16,28 +16,35 @@ pool:
 
 steps:
 
-# Install NuGet 5.5.1
-- task: NuGetToolInstaller@1
-  displayName: 'Install NuGet 5.5.1'
+# Install .NET SDK with .slnx support
+- task: UseDotNet@2
+  displayName: 'Install .NET SDK'
   inputs:
-    versionSpec: '5.5.1'
+    packageType: 'sdk'
+    version: '10.0.x'
+
+# The test project targets .NET Core 3.1.
+- task: UseDotNet@2
+  displayName: 'Install .NET Core 3.1 runtime'
+  inputs:
+    packageType: 'runtime'
+    version: '3.1.32'
 
 # Restore NuGet packages
-- task: NuGetCommand@2
+- task: DotNetCoreCLI@2
   displayName: 'Restore NuGet packages'
   inputs:
     command: 'restore'
-    restoreSolution: 'PosInformatique.MSBuild.Yaml.sln'
+    projects: 'PosInformatique.MSBuild.Yaml.slnx'
     feedsToUse: 'select'
 
 # Build the solution
-- task: VSBuild@1
+- task: DotNetCoreCLI@2
   displayName: 'Build the solution'
   inputs:
-    solution: 'PosInformatique.MSBuild.Yaml.sln'
-    platform: '$(Platform)'
-    configuration: '$(Configuration)'
-    msbuildArchitecture: 'x64'
+    command: 'build'
+    projects: 'PosInformatique.MSBuild.Yaml.slnx'
+    arguments: '--no-restore --configuration $(Configuration) -p:Platform="$(Platform)"'
 
 # Run unit tests
 - task: VSTest@2

@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".gitignore" />
+    <File Path="Directory.Build.props" />
+    <File Path="LICENSE" />
+    <File Path="README.md" />
+    <File Path="stylecop.json" />
+  </Folder>
+  <Folder Name="/Solution Items/Build/">
+    <File Path="Build/azure-pipelines-ci.yaml" />
+    <File Path="Build/azure-pipelines-release.yaml" />
+  </Folder>
+  <Folder Name="/Solution Items/Documentation/">
+    <File Path="Documentation/designer-files-example.png" />
+    <File Path="Documentation/YamlToJsonTaskDocumentation.md" />
+  </Folder>
+  <Project Path="MSBuild.Yaml.Tests/MSBuild.Yaml.Tests.csproj" />
+  <Project Path="MSBuild.Yaml/MSBuild.Yaml.csproj" />
+</Solution>
