@@ -5,7 +5,7 @@ using Microsoft.Build.Framework;
 using Moq;
 using Xunit;
 
-namespace PosInformatique.MSBuild.Yaml.Tests
+namespace PosInformatique.MSBuild.Yaml.UnitTests
 {
     public class YamlToJsonTest
     {
