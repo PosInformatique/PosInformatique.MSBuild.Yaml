@@ -143,14 +143,8 @@ public sealed class YamlToJson : Microsoft.Build.Utilities.Task
     /// </summary>
     private sealed class ScalarNodeDeserializer : INodeDeserializer
     {
-        /// <summary>
-        /// <see cref="YamlDotNet.Serialization.NodeDeserializers.ScalarNodeDeserializer"/> used to retrieve
-        /// the default behavior for the not supported scalar values.
-        /// </summary>
-        private static readonly INodeDeserializer defaultNodeDeserializer = new YamlDotNet.Serialization.NodeDeserializers.ScalarNodeDeserializer();
-
         /// <inheritdoc />
-        public bool Deserialize(IParser reader, Type expectedType, Func<IParser, Type, object> nestedObjectDeserializer, out object value)
+        public bool Deserialize(IParser reader, Type expectedType, Func<IParser, Type, object> nestedObjectDeserializer, out object value, ObjectDeserializer rootDeserializer)
         {
             if (reader.Accept(out Scalar scalar))
             {
@@ -161,7 +155,7 @@ public sealed class YamlToJson : Microsoft.Build.Utilities.Task
 
                     return true;
                 }
-                else if (scalar.IsQuotedImplicit)
+                else if (scalar.IsQuotedImplicit || string.Equals(scalar.Value, "null", StringComparison.OrdinalIgnoreCase))
                 {
                     value = scalar.Value;
                     reader.MoveNext();
@@ -191,7 +185,8 @@ public sealed class YamlToJson : Microsoft.Build.Utilities.Task
                 }
             }
 
-            return defaultNodeDeserializer.Deserialize(reader, expectedType, nestedObjectDeserializer, out value);
+            value = null;
+            return false;
         }
     }
 }
