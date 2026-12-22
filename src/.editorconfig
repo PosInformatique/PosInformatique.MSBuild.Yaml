@@ -1,5 +1,8 @@
 [*.cs]
 
+### StyleCop ###
+dotnet_diagnostic.SA0001.severity = none
+
 ### Visual Studio ###
 
 # IDE0063: Use simple 'using' statement
