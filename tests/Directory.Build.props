@@ -1,20 +1,24 @@
 <Project>
   <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)..\'))" />
 
-  <PropertyGroup Condition="$([System.String]::Copy('$(MSBuildProjectName)').EndsWith('.UnitTests'))">
+  <PropertyGroup>
+    <IsUnitTestsProject Condition="$([System.String]::Copy('$(MSBuildProjectName)').EndsWith('.UnitTests'))">true</IsUnitTestsProject>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(IsUnitTestsProject)' == 'true'">
     <OutputType>Exe</OutputType>
     <UseMicrosoftTestingPlatformRunner>true</UseMicrosoftTestingPlatformRunner>
     <EnableVSTestRunner>false</EnableVSTestRunner>
   </PropertyGroup>
 
-  <ItemGroup Condition="$([System.String]::Copy('$(MSBuildProjectName)').EndsWith('.UnitTests'))">
+  <ItemGroup Condition="'$(IsUnitTestsProject)' == 'true'">
     <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" />
     <PackageReference Include="Microsoft.Testing.Extensions.TrxReport" />
     <PackageReference Include="xunit.analyzers" />
     <PackageReference Include="xunit.v3.core.mtp-v2" />
   </ItemGroup>
 
-  <ItemGroup Condition="$([System.String]::Copy('$(MSBuildProjectName)').EndsWith('.UnitTests'))">
+  <ItemGroup Condition="'$(IsUnitTestsProject)' == 'true'">
     <Using Include="AwesomeAssertions" />
     <Using Include="Moq" />
     <Using Include="Xunit" />
