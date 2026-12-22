@@ -77,7 +77,7 @@ object:
             BuildEngine = buildEngine.Object,
             YamlInputFile = @"sub\folder\yaml.yaml",
             JsonOutputFile = @"sub\folder\json.json",
-            WithIndentation = true
+            WithIndentation = true,
         };
 
         var result = task.Execute();
@@ -163,7 +163,7 @@ object:
             BuildEngine = buildEngine.Object,
             YamlInputFile = @"sub\folder\yaml.yaml",
             JsonOutputFile = @"sub\folder\json.json",
-            WithIndentation = false
+            WithIndentation = false,
         };
 
         var result = task.Execute();
@@ -229,7 +229,7 @@ object:
         var task = new YamlToJson()
         {
             BuildEngine = buildEngine.Object,
-            YamlInputFile = @"not_existing_file.yaml"
+            YamlInputFile = @"not_existing_file.yaml",
         };
 
         var result = task.Execute();

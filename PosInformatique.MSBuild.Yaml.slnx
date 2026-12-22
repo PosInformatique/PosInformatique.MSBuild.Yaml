@@ -16,6 +16,13 @@
     <File Path="docs/designer-files-example.png" />
     <File Path="docs/YamlToJsonTaskDocumentation.md" />
   </Folder>
-  <Project Path="tests/MSBuild.Yaml.UnitTests/MSBuild.Yaml.UnitTests.csproj" />
+  <Folder Name="/Solution Items/src/">
+    <File Path="src/.editorconfig" />
+  </Folder>
+  <Folder Name="/Solution Items/tests/">
+    <File Path="tests/.editorconfig" />
+    <File Path="tests/Directory.Build.props" />
+  </Folder>
   <Project Path="src/MSBuild.Yaml/MSBuild.Yaml.csproj" />
+  <Project Path="tests/MSBuild.Yaml.UnitTests/MSBuild.Yaml.UnitTests.csproj" />
 </Solution>

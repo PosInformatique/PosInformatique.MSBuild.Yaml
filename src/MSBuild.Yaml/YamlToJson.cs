@@ -23,8 +23,9 @@ public sealed class YamlToJson : Microsoft.Build.Utilities.Task
     /// <summary>
     /// YAML deserializer.
     /// </summary>
-    private static readonly IDeserializer yamlDeserializer = new DeserializerBuilder()
-        .WithNodeDeserializer(new ScalarNodeDeserializer()).Build();
+    private static readonly IDeserializer YamlDeserializer = new DeserializerBuilder()
+        .WithNodeDeserializer(new ScalarNodeDeserializer())
+        .Build();
 
     /// <summary>
     /// Initializes a new instance of the <see cref="YamlToJson"/> class.
@@ -55,7 +56,7 @@ public sealed class YamlToJson : Microsoft.Build.Utilities.Task
     }
 
     /// <summary>
-    /// Gets or sets a value indicating if the output <see cref="JsonOutputFile"/> must be indented.
+    /// Gets or sets a value indicating whether if the output <see cref="JsonOutputFile"/> must be indented.
     /// By default, the <see cref="WithIndentation"/> is defined to <see langword="true"/>.
     /// </summary>
     public bool WithIndentation
@@ -85,7 +86,7 @@ public sealed class YamlToJson : Microsoft.Build.Utilities.Task
 
         using (var inputReader = new StreamReader(this.YamlInputFile))
         {
-            var yamlContent = yamlDeserializer.Deserialize(inputReader);
+            var yamlContent = YamlDeserializer.Deserialize(inputReader);
 
             using (var output = File.Create(this.JsonOutputFile))
             using (var writer = new Utf8JsonWriter(output, new JsonWriterOptions
@@ -133,14 +134,6 @@ public sealed class YamlToJson : Microsoft.Build.Utilities.Task
         }
     }
 
-    /// <summary>
-    /// Implementation of the <see cref="INodeDeserializer"/> which allows to
-    /// parse the scalar values:
-    /// - Boolean
-    /// - Integer
-    /// - Decimal
-    /// - Empty values to null
-    /// </summary>
     private sealed class ScalarNodeDeserializer : INodeDeserializer
     {
         /// <inheritdoc />
@@ -176,7 +169,7 @@ public sealed class YamlToJson : Microsoft.Build.Utilities.Task
 
                     return true;
                 }
-                else if (decimal.TryParse(scalar.Value, NumberStyles.Any, CultureInfo.InvariantCulture , out decimal decimalValue))
+                else if (decimal.TryParse(scalar.Value, NumberStyles.Any, CultureInfo.InvariantCulture, out decimal decimalValue))
                 {
                     value = decimalValue;
                     reader.MoveNext();
