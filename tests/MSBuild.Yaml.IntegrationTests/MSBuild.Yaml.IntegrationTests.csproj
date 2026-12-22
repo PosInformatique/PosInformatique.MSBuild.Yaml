@@ -2,6 +2,7 @@
 
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>10.0</LangVersion>
     <AssemblyName>PosInformatique.MSBuild.Yaml.IntegrationTests</AssemblyName>
     <RootNamespace>PosInformatique.MSBuild.Yaml.IntegrationTests</RootNamespace>
   </PropertyGroup>

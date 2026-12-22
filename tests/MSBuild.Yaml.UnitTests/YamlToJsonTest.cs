@@ -6,12 +6,8 @@
 
 namespace PosInformatique.MSBuild.Yaml.UnitTests;
 
-using System;
 using System.IO;
-using FluentAssertions;
 using Microsoft.Build.Framework;
-using Moq;
-using Xunit;
 
 public class YamlToJsonTest
 {
