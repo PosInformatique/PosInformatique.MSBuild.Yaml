@@ -7,7 +7,7 @@
   
   <!-- Common NuGet packages in all the projects -->
   <ItemGroup>
-    <PackageReference Update="StyleCop.Analyzers" Version="1.1.118">
+    <PackageReference Update="StyleCop.Analyzers">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>

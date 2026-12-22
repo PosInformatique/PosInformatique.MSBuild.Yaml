@@ -8,7 +8,7 @@
 
   <!-- To test the nuget package in the ..\..\src\MSBuild.Yaml\bin\Debug\ folder -->
   <ItemGroup>
-    <PackageReference Include="PosInformatique.MSBuild.Yaml" Version="1.0.5" />
+    <PackageReference Include="PosInformatique.MSBuild.Yaml" />
   </ItemGroup>
 
   <ItemGroup>
