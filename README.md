@@ -115,7 +115,8 @@ SDKs and MSBuild for .NET Framework.
 ## Publishing
 
 Run the GitHub Actions **Release** workflow with a version prefix and optional
-suffix. It tests and publishes the package to nuget.org using trusted publishing.
+suffix. It builds and publishes the package to nuget.org using trusted publishing.
+Tests run separately in the CI workflow.
 Configure a nuget.org trusted publisher for the release workflow and set the
 repository secret `NUGET_USER` to the NuGet account name.
 

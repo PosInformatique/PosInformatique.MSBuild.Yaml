@@ -11,6 +11,17 @@
     }
   },
   {
+    "john": {
+      "name": "John Doe",
+      "job": "Developer",
+      "skills": [
+        "c++",
+        "java",
+        "ruby"
+      ]
+    }
+  },
+  {
     "tabitha": {
       "name": "Tabitha Bitumenn",
       "job": "Developer",
