@@ -9,6 +9,7 @@
 
     <Description>PosInformatique.MSBuild.Yaml is a MSBuild extension that converts YAML files into a JSON before the compilation of a Visual Studio project (C#, VB. NET, ...).</Description>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageProjectUrl>https://github.com/PosInformatique/PosInformatique.MSBuild.Yaml</PackageProjectUrl>
     <PackageTags>msbuild yaml json converter</PackageTags>
     <PackageReleaseNotes>1.0.1 - Fix bugs with scalar values as boolean, integer, decimal and null.
@@ -47,6 +48,10 @@
   <ItemGroup>
     <None Remove="build\PosInformatique.MSBuild.Yaml.targets" />
     <None Include="..\..\LICENSE">
+      <Pack>True</Pack>
+      <PackagePath></PackagePath>
+    </None>
+    <None Include="..\..\README.md">
       <Pack>True</Pack>
       <PackagePath></PackagePath>
     </None>

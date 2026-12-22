@@ -48,6 +48,7 @@ try {
     try {
         $entries = $archive.Entries.FullName
         foreach ($entry in @(
+            'README.md',
             'build/PosInformatique.MSBuild.Yaml.targets',
             'tasks/netstandard2.0/PosInformatique.MSBuild.Yaml.dll',
             'tasks/netstandard2.0/YamlDotNet.dll',
@@ -56,6 +57,15 @@ try {
             if ($entry -notin $entries) {
                 throw "Package is missing $entry."
             }
+        }
+
+        $nuspecReader = [System.IO.StreamReader]::new($archive.GetEntry('PosInformatique.MSBuild.Yaml.nuspec').Open())
+        try {
+            [xml] $nuspec = $nuspecReader.ReadToEnd()
+            Assert-Equal $nuspec.package.metadata.readme 'README.md' 'Package readme metadata'
+        }
+        finally {
+            $nuspecReader.Dispose()
         }
 
         if ($entries -match '^lib/|StaleDependency|Microsoft\.Build\.(Framework|Utilities\.Core)\.dll|\.deps\.json$') {

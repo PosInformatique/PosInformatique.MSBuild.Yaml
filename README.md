@@ -8,7 +8,7 @@ For example you can use this extension for the following scenario:
 - You can specify a Web API specification using
 [Swagger](https://swagger.io/)/[Open API](https://www.openapis.org/) specifications
 with a YAML file and you can integrate the JSON file generated into assembly
-which can be reused an exposed by [Swashbuckle(https://github.com/domaindrivendev/Swashbuckle.AspNetCore)
+which can be reused an exposed by [Swashbuckle](https://github.com/domaindrivendev/Swashbuckle.AspNetCore)
 
 ## Setting up
 
@@ -46,7 +46,7 @@ JSON format to the `Api.json` file.
 This method automatically converts declared YAML files before compilation
 of a `.xxproj` file. Each input generates a `.Designer.json` file.
 
-![Designer Files Example](docs/designer-files-example.png)
+![Designer Files Example](https://raw.githubusercontent.com/PosInformatique/PosInformatique.MSBuild.Yaml/releases/v2.0.0/docs/designer-files-example.png)
 
 To declare YAML files to generate automatically before compilation:
 
@@ -91,7 +91,7 @@ compiled, use the following code:
 ## YamlToJson MSBuild task documentation
 
 The full documentation of the MSBuild task documentation is specified
-in the [YamlToJson task](./docs/YamlToJsonTaskDocumentation.md) page.
+in the [YamlToJson task](https://github.com/PosInformatique/PosInformatique.MSBuild.Yaml/blob/releases/v2.0.0/docs/YamlToJsonTaskDocumentation.md) page.
 
 ## Running tests
 
