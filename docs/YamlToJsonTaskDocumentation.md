@@ -1,27 +1,28 @@
 # YamlToJson task
 
-Converts a YAML file to JSON format.
+Converts a YAML file to JSON. The task requires MSBuild running on .NET 8 or
+later, or .NET Framework 4.6.2 or later.
 
-The task requires MSBuild running on .NET 8 or later, or on .NET Framework 4.6.2 or later.
+## Parameters
 
-## Task parameters
-The following table describes the parameters of the `YamlToJson` task.
-
-|Parameter          | Description |
-|-------------------|-------------|
-|`YamlInputFile`  | Required `String` parameter<br/> The input YAML file name to convert. |
-|`JsonOutputFile` | Required `String` parameter<br/> The output JSON file name.  |
-|`WithIndentation`| Optional `Boolean` parameter<br/> Indicates if the JSON file to generate must indented. The default value is `true`. |
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `YamlInputFile` | `String` | Required. Path to the input YAML file. |
+| `JsonOutputFile` | `String` | Required. Path to the output JSON file. |
+| `WithIndentation` | `Boolean` | Optional. Whether to indent the JSON output. Defaults to `true`. |
 
 ## Example
 
-The following example uses the `YamlToJson` task to converts the `Api.yaml` YAML file
-to `Api.json` JSON file with no indentation.
+After installing the NuGet package, add a target to your project file:
 
 ```xml
-<Project>
-  <Target Name="ConvertToJson">
-    <YamlToJson YamlInputFile="Api.yaml" JsonOutputFile="Api.json" WithIndentation="false" />
-  </Target>
-</Project>
+<Target Name="ConvertToJson">
+  <YamlToJson YamlInputFile="Api.yaml" JsonOutputFile="Api.json" WithIndentation="false" />
+</Target>
 ```
+
+Invoke the target explicitly, or attach it to your build as appropriate. It
+converts `Api.yaml` to `Api.json` without indentation.
+
+For automatic conversion before compilation, see
+[Generate JSON during a build](../README.md#generate-json-during-a-build).
