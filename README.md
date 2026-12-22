@@ -70,6 +70,8 @@ inside an `<ItemGroup>` element.
 In the previous example, the `API.yaml` file will be convert into
 `API.Designer.json` JSON file with indentation disabled.
 The generated file is updated when its YAML input changes or when it is missing.
+Visual Studio also detects these changes when deciding whether the project needs
+to be built.
 
 The `WithIndentation` attribute allow to indent or not the output JSON file. If
 this option is not specified, the indentation is enabled (it is mean by default
