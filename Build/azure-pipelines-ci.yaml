@@ -40,14 +40,28 @@ steps:
     arguments: '--no-restore --configuration $(Configuration) -p:Platform="$(Platform)"'
 
 # Run unit tests
-- task: VSTest@2
+- script: >
+    dotnet test --solution PosInformatique.MSBuild.Yaml.slnx
+    --no-build --configuration $(Configuration)
+    --report-trx --report-trx-filename unit-tests.trx
+    --coverage --coverage-output-format cobertura --coverage-output coverage.cobertura.xml
+    --results-directory "$(Agent.TempDirectory)\UnitTestResults" --results-directory-layout per-module
   displayName: 'Run unit tests'
+
+# Publish test results
+- task: PublishTestResults@2
+  displayName: 'Publish test results'
+  condition: succeededOrFailed()
   inputs:
-    testSelector: 'testAssemblies'
-    testAssemblyVer2: |
-      **\*.UnitTests.dll
-      !**\*TestAdapter.dll
-      !**\obj\**
-    searchFolder: '$(System.DefaultWorkingDirectory)'
-    platform: '$(Platform)'
-    configuration: '$(Configuration)'
+    testResultsFormat: 'VSTest'
+    testResultsFiles: '$(Agent.TempDirectory)\UnitTestResults\**\unit-tests.trx'
+    failTaskOnFailedTests: true
+    failTaskOnMissingResultsFile: true
+
+# Publish code coverage
+- task: PublishCodeCoverageResults@2
+  displayName: 'Publish code coverage'
+  condition: succeededOrFailed()
+  inputs:
+    summaryFileLocation: '$(Agent.TempDirectory)\UnitTestResults\*\*\coverage.cobertura.xml'
+    failIfCoverageEmpty: true

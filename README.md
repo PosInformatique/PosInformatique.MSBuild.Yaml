@@ -93,6 +93,14 @@ compiled, use the following code:
 The full documentation of the MSBuild task documentation is specified
 in the [YamlToJson task](./docs/YamlToJsonTaskDocumentation.md) page.
 
+## Running tests
+
+With the .NET 10 SDK or later, run the tests using Microsoft Testing Platform:
+
+```powershell
+dotnet test --solution PosInformatique.MSBuild.Yaml.slnx --report-trx --coverage --coverage-output-format cobertura
+```
+
 ## Contributions
 Do not hesitate to clone my code and submit some changes...
 It is a open source project, so everyone is welcome to improve this library...
