@@ -23,13 +23,6 @@ steps:
     packageType: 'sdk'
     version: '10.0.x'
 
-# The test project targets .NET Core 3.1.
-- task: UseDotNet@2
-  displayName: 'Install .NET Core 3.1 runtime'
-  inputs:
-    packageType: 'runtime'
-    version: '3.1.32'
-
 # Restore NuGet packages
 - task: DotNetCoreCLI@2
   displayName: 'Restore NuGet packages'

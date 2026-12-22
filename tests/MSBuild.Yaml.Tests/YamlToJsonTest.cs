@@ -3,7 +3,6 @@ using System.IO;
 using FluentAssertions;
 using Microsoft.Build.Framework;
 using Moq;
-using Newtonsoft.Json;
 using Xunit;
 
 namespace PosInformatique.MSBuild.Yaml.Tests
@@ -174,6 +173,39 @@ object:
             json.Should().Be(@"{""object"":[{""value"":""v1""},{""booleanValue"":false},{""decimalValue"":11.22},{""stringValue"":""Blabla""},{""stringValue2"":""Blabla""},{""stringValueWithInteger"":""12345""},{""stringValueWithDecimal"":""12.34""},{""nullValue"":null},{""innerObject"":{""innerIntValue"":1234}}]}");
            
             buildEngine.Verify(b => b.LogMessageEvent(It.IsAny<BuildMessageEventArgs>()));
+        }
+
+        [Theory]
+        [InlineData("123: value\ntrue: yes\n12.5: decimal\n", "{\"123\":\"value\",\"True\":\"yes\",\"12.5\":\"decimal\"}")]
+        [InlineData("- '123'\n- 123\n- 12.5\n- false\n- null\n- \n", "[\"123\",123,12.5,false,\"null\",null]")]
+        [InlineData("message: 'Café <test> & \"quote\"'\n", "{\"message\":\"Café <test> & \\\"quote\\\"\"}")]
+        [InlineData("hello", "\"hello\"")]
+        public void Execute_WithDifferentYamlValues(string yaml, string expectedJson)
+        {
+            var directory = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString());
+            Directory.CreateDirectory(directory);
+
+            try
+            {
+                var inputFile = Path.Combine(directory, "input.yaml");
+                var outputFile = Path.Combine(directory, "output.json");
+                File.WriteAllText(inputFile, yaml);
+
+                var task = new YamlToJson
+                {
+                    BuildEngine = new Mock<IBuildEngine>().Object,
+                    YamlInputFile = inputFile,
+                    JsonOutputFile = outputFile,
+                    WithIndentation = false,
+                };
+
+                task.Execute().Should().BeTrue();
+                File.ReadAllText(outputFile).Should().Be(expectedJson);
+            }
+            finally
+            {
+                Directory.Delete(directory, true);
+            }
         }
 
         [Fact]

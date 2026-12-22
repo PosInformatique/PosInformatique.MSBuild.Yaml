@@ -6,10 +6,12 @@
 namespace PosInformatique.MSBuild.Yaml
 {
     using System;
+    using System.Collections;
     using System.Globalization;
     using System.IO;
+    using System.Text.Encodings.Web;
+    using System.Text.Json;
     using Microsoft.Build.Framework;
-    using Newtonsoft.Json;
     using YamlDotNet.Core;
     using YamlDotNet.Core.Events;
     using YamlDotNet.Serialization;
@@ -86,20 +88,50 @@ namespace PosInformatique.MSBuild.Yaml
             {
                 var yamlContent = yamlDeserializer.Deserialize(inputReader);
 
-                var jsonSerializer = new JsonSerializer();
-
-                if (this.WithIndentation)
+                using (var output = File.Create(this.JsonOutputFile))
+                using (var writer = new Utf8JsonWriter(output, new JsonWriterOptions
                 {
-                    jsonSerializer.Formatting = Formatting.Indented;
-                }
-
-                using (var outputWriter = new StreamWriter(this.JsonOutputFile))
+                    Indented = this.WithIndentation,
+                    NewLine = Environment.NewLine,
+                    Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+                }))
                 {
-                    jsonSerializer.Serialize(outputWriter, yamlContent);
+                    WriteJson(writer, yamlContent);
                 }
             }
 
             return true;
+        }
+
+        private static void WriteJson(Utf8JsonWriter writer, object value)
+        {
+            if (value is IDictionary dictionary)
+            {
+                writer.WriteStartObject();
+
+                foreach (DictionaryEntry entry in dictionary)
+                {
+                    writer.WritePropertyName(Convert.ToString(entry.Key, CultureInfo.InvariantCulture));
+                    WriteJson(writer, entry.Value);
+                }
+
+                writer.WriteEndObject();
+            }
+            else if (value is IList list)
+            {
+                writer.WriteStartArray();
+
+                foreach (var item in list)
+                {
+                    WriteJson(writer, item);
+                }
+
+                writer.WriteEndArray();
+            }
+            else
+            {
+                JsonSerializer.Serialize(writer, value, value?.GetType() ?? typeof(object));
+            }
         }
 
         /// <summary>

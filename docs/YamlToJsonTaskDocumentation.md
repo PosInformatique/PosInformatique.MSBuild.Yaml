@@ -2,6 +2,8 @@
 
 Converts a YAML file to JSON format.
 
+The task requires MSBuild running on .NET 8 or later, or on .NET Framework 4.6.2 or later.
+
 ## Task parameters
 The following table describes the parameters of the `YamlToJson` task.
 
