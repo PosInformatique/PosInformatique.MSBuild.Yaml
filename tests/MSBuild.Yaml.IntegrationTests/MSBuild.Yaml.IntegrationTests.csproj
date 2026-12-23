@@ -4,11 +4,14 @@
     <TargetFramework>netstandard2.0</TargetFramework>
     <AssemblyName>PosInformatique.MSBuild.Yaml.IntegrationTests</AssemblyName>
     <RootNamespace>PosInformatique.MSBuild.Yaml.IntegrationTests</RootNamespace>
+
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
   </PropertyGroup>
 
   <!-- To test the nuget package in the ..\..\src\MSBuild.Yaml\bin\Debug\ folder -->
   <ItemGroup>
-    <PackageReference Include="PosInformatique.MSBuild.Yaml" />
+    <PackageReference Include="PosInformatique.MSBuild.Yaml" Version="2.0.0" />
+    <PackageReference Remove="StyleCop.Analyzers" />
   </ItemGroup>
 
   <ItemGroup>
