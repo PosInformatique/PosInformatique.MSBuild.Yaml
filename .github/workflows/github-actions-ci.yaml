@@ -1,0 +1,72 @@
+name: Continuous Integration
+
+on:
+  pull_request:
+    branches: [ "main" ]
+  push:
+    branches: [ "releases/**" ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    permissions:
+      contents: read
+      checks: write
+      pull-requests: write
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Restore dependencies
+        run: dotnet restore PosInformatique.MSBuild.Yaml.slnx
+
+      - name: Build solution
+        run: dotnet build PosInformatique.MSBuild.Yaml.slnx --configuration Release --no-restore
+
+      - name: Run tests
+        id: tests
+        run: >
+          dotnet test
+          --solution PosInformatique.MSBuild.Yaml.slnx
+          --configuration Release
+          --no-build
+          --report-trx
+          --report-trx-filename unit-tests.trx
+          --coverage
+          --coverage-output-format cobertura
+          --coverage-output coverage.cobertura.xml
+          --results-directory TestResults
+          --results-directory-layout per-module
+
+      - name: Test NuGet package with .NET 8
+        run: .\tests\MSBuild.Yaml.IntegrationTests\Test-Package.ps1 -Configuration Release -DotNetSdkVersion '8.0' -ConsumerTargetFramework net8.0
+
+      - name: Test NuGet package with .NET 10
+        run: .\tests\MSBuild.Yaml.IntegrationTests\Test-Package.ps1 -Configuration Release -DotNetSdkVersion '10.0' -ConsumerTargetFramework net10.0
+
+      - name: Test NuGet package with .NET Framework
+        run: .\tests\MSBuild.Yaml.IntegrationTests\Test-Package.ps1 -Configuration Release -DotNetSdkVersion '10.0' -ConsumerTargetFramework net472 -UseFrameworkMSBuild
+
+      - name: Publish test results
+        if: ${{ !cancelled() && steps.tests.outcome != 'skipped' && github.actor != 'dependabot[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
+        uses: EnricoMi/publish-unit-test-result-action/windows@v2
+        with:
+          files: TestResults/**/*.trx
+
+      - name: Upload test results and coverage
+        if: ${{ !cancelled() && steps.tests.outcome != 'skipped' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: |
+            TestResults/**/*.trx
+            TestResults/**/*.cobertura.xml
+

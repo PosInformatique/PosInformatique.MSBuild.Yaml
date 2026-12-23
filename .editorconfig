@@ -1,0 +1,14 @@
+root = true
+
+[*.cs]
+
+### Style Cop ###
+csharp_style_namespace_declarations = file_scoped:warning
+dotnet_diagnostic.IDE0161.severity = warning
+stylecop.documentation.companyName = P.O.S Informatique
+stylecop.documentation.copyrightText = Copyright (c) {companyName}. All rights reserved.
+
+### Visual Studio ###
+
+# IDE0130: Namespace does not match folder structure
+dotnet_diagnostic.IDE0130.severity = none

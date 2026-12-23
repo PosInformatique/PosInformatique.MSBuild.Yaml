@@ -6,14 +6,10 @@
     <RootNamespace>PosInformatique.MSBuild.Yaml</RootNamespace>
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
 
-    <Authors>Gilles TOURREAU</Authors>
-    <Company>P.O.S Informatique</Company>
     <Description>PosInformatique.MSBuild.Yaml is a MSBuild extension that converts YAML files into a JSON before the compilation of a Visual Studio project (C#, VB. NET, ...).</Description>
-    <Copyright>Copyright © 1999-2020 P.O.S Informatique - All rights reserved.</Copyright>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageProjectUrl>https://github.com/PosInformatique/PosInformatique.MSBuild.Yaml</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/PosInformatique/PosInformatique.MSBuild.Yaml.git</RepositoryUrl>
-    <RepositoryType>git</RepositoryType>
     <PackageTags>msbuild yaml json converter</PackageTags>
     <PackageReleaseNotes>1.0.1 - Fix bugs with scalar values as boolean, integer, decimal and null.
 1.0.0 - Initial version</PackageReleaseNotes>
@@ -21,41 +17,40 @@
     <!-- NuGet packaging options -->
     <BuildOutputTargetFolder>tasks</BuildOutputTargetFolder>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-    <NoPackageAnalysis>true</NoPackageAnalysis>
-    <Version>1.0.1</Version>
+    
+    <!-- Task assemblies are deliberately not exposed as library references. -->
+    <NoWarn>$(NoWarn);NU5100;NU5128</NoWarn>
+    <TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);PackTaskDependencies</TargetsForTfmSpecificBuildOutput>
+    <VersionPrefix>2.0.0</VersionPrefix>
     
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.Build.Utilities.Core" Version="16.5.0" />
-    <PackageReference Include="Newtonsoft.Json" Version="12.0.3" />
-    <PackageReference Include="SonarAnalyzer.CSharp" Version="8.5.0.15942">
+    <PackageReference Include="Microsoft.Build.Utilities.Core" />
+    <PackageReference Include="System.Text.Json" />
+    <PackageReference Include="SonarAnalyzer.CSharp">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="YamlDotNet" Version="8.1.0" />
+    <PackageReference Include="YamlDotNet" />
 
     <!-- Marks all packages as 'Private Assets' to packages all dependent libraries -->
     <PackageReference Update="@(PackageReference)" PrivateAssets="All" />
   </ItemGroup>
 
-  <Target Name="PackTaskDependencies" BeforeTargets="GenerateNuspec">
-    <!--
-    The include needs to happen after output has been copied to build output folder
-    but before NuGet generates a nuspec. See https://github.com/NuGet/Home/issues/4704.
-    -->
+  <Target Name="PackTaskDependencies" DependsOnTargets="ResolveReferences">
     <ItemGroup>
-      <_PackageFiles Include="bin\$(Configuration)\**\*.*" Exclude="bin\$(Configuration)\**\$(AssemblyName).*">
-        <PackagePath>tasks\%(RecursiveDir)</PackagePath>
-        <Visible>false</Visible>
-        <BuildAction>Content</BuildAction>
-      </_PackageFiles>
+      <BuildOutputInPackage Include="@(ReferenceCopyLocalPaths)" />
     </ItemGroup>
   </Target>
 
   <ItemGroup>
     <None Remove="build\PosInformatique.MSBuild.Yaml.targets" />
-    <None Include="..\LICENSE">
+    <None Include="..\..\LICENSE">
+      <Pack>True</Pack>
+      <PackagePath></PackagePath>
+    </None>
+    <None Include="..\..\README.md">
       <Pack>True</Pack>
       <PackagePath></PackagePath>
     </None>

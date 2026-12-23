@@ -6,6 +6,12 @@
 
   <UsingTask TaskName="PosInformatique.MSBuild.Yaml.YamlToJson" AssemblyFile="$(_YamlToJsonTaskAssembly)" />
 
+  <!-- Track each generated file and its source in Visual Studio's up-to-date check. -->
+  <ItemGroup>
+    <_YamlToJsonUpToDateCheckInput Include="@(YamlToJsonFile)" Original="%(Identity)" />
+    <UpToDateCheckBuilt Include="@(_YamlToJsonUpToDateCheckInput->'%(RelativeDir)%(Filename).Designer.json')" />
+  </ItemGroup>
+
   <!-- Defines the "DependentUpon" for the @(YamlToJsonFile) to be linked to the xxx.Designer.json files -->
   <ItemGroup>
     <None Update="@(YamlToJsonFile->'%(RelativeDir)%(Filename).Designer.json')">
@@ -20,7 +26,7 @@
   </ItemGroup>
 
   <!-- Targets -->
-  <Target Name="ConvertYamlToJsonFiles" BeforeTargets="BeforeCompile" Inputs="@(YamlToJsonFile)" Outputs="@(YamlToJsonFile->'%(RelativeDir)%(Filename).Designer.json')">
+  <Target Name="ConvertYamlToJsonFiles" BeforeTargets="BeforeCompile" Inputs="@(YamlToJsonFile)" Outputs="@(YamlToJsonFile->'%(RelativeDir)%(Filename).Designer.json')" Condition="'$(DesignTimeBuild)' != 'true'">
     <YamlToJson YamlInputFile="%(YamlToJsonFile.Identity)"
                 JsonOutputFile="%(YamlToJsonFile.RelativeDir)%(YamlToJsonFile.Filename).Designer.json"
                 WithIndentation="%(YamlToJsonFile.WithIndentation)" />
